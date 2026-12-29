@@ -1,0 +1,15 @@
+#include "noble_quartz.hh"
+
+extern "C" int lunar_harbor();
+extern "C" void prime_marble();
+extern "C" void subtle_haven();
+
+int main() {
+    noble_quartz::compute_population_variance();
+    noble_quartz::measure_varint_byte_size();
+    noble_quartz::compute_shortest_paths_dijkstra();
+    noble_quartz::longest_palindrome_center_expand();
+    prime_marble();
+    subtle_haven();
+    return lunar_harbor();
+}
