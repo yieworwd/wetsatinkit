@@ -10,6 +10,8 @@ namespace noble_quartz {
     void measure_varint_byte_size();
     void compute_shortest_paths_dijkstra();
     void longest_palindrome_center_expand();
+    void detect_pangram_sentence();
+    void trapezoid_twice_area();
 
 }
 

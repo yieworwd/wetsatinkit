@@ -66,4 +66,30 @@ void longest_palindrome_center_expand() {
     (void)palindrome;
 }
 
+void detect_pangram_sentence() {
+    std::string sentence = "Sphinx of black quartz, judge my vow.";
+    unsigned int mask = 0;
+    for (char c : sentence) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
+        if (c >= 'a' && c <= 'z') mask |= 1u << (c - 'a');
+    }
+    bool pangram = (mask == (1u << 26) - 1u);
+    int covered = 0;
+    for (int b = 0; b < 26; ++b) covered += static_cast<int>((mask >> b) & 1u);
+    (void)pangram;
+    (void)covered;
+}
+
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
 }
