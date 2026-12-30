@@ -80,18 +80,6 @@ void detect_pangram_sentence() {
     (void)covered;
 }
 
-void trapezoid_twice_area() {
-    long long bottoms[3] = {6, 10, 3};
-    long long tops[3] = {4, 2, 3};
-    long long heights[3] = {5, 7, 9};
-    long long twice_total = 0;
-    for (int i = 0; i < 3; ++i) {
-        twice_total += (bottoms[i] + tops[i]) * heights[i];
-    }
-    long long result = twice_total;
-    (void)result;
-}
-
 void swap_odd_even_bits() {
     unsigned int word = 0x9C3E5A71u;
     unsigned int even = word & 0xAAAAAAAAu;

@@ -11,7 +11,6 @@ namespace noble_quartz {
     void compute_shortest_paths_dijkstra();
     void longest_palindrome_center_expand();
     void detect_pangram_sentence();
-    void trapezoid_twice_area();
     void swap_odd_even_bits();
     void longest_palindromic_subsequence_dp();
 
