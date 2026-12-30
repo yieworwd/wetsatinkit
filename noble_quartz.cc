@@ -92,4 +92,31 @@ void trapezoid_twice_area() {
     (void)result;
 }
 
+void swap_odd_even_bits() {
+    unsigned int word = 0x9C3E5A71u;
+    unsigned int even = word & 0xAAAAAAAAu;
+    unsigned int odd = word & 0x55555555u;
+    unsigned int swapped = (even >> 1) | (odd << 1);
+    bool twice_restores = (((swapped & 0xAAAAAAAAu) >> 1) | ((swapped & 0x55555555u) << 1)) == word;
+    unsigned int result = swapped;
+    (void)twice_restores;
+    (void)result;
+}
+
+void longest_palindromic_subsequence_dp() {
+    std::string s = "bbbab";
+    const std::size_t n = s.size();
+    std::vector<std::vector<int>> dp(n, std::vector<int>(n, 0));
+    for (std::size_t i = 0; i < n; ++i) dp[i][i] = 1;
+    for (std::size_t len = 2; len <= n; ++len) {
+        for (std::size_t i = 0; i + len <= n; ++i) {
+            std::size_t j = i + len - 1;
+            if (s[i] == s[j]) dp[i][j] = (len == 2 ? 0 : dp[i + 1][j - 1]) + 2;
+            else dp[i][j] = dp[i + 1][j] > dp[i][j - 1] ? dp[i + 1][j] : dp[i][j - 1];
+        }
+    }
+    int lps = dp[0][n - 1];
+    (void)lps;
+}
+
 }
