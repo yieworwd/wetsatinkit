@@ -119,4 +119,31 @@ void trapezoid_twice_area() {
     (void)result;
 }
 
+void check_gray_frame_sync() {
+    std::vector<unsigned int> frames = {0u, 1u, 3u, 2u, 6u, 7u, 4u, 5u};
+    int valid_steps = 0;
+    for (std::size_t i = 1; i < frames.size(); ++i) {
+        unsigned int diff = frames[i - 1] ^ frames[i];
+        if (diff != 0u && (diff & (diff - 1u)) == 0u) {
+            ++valid_steps;
+        }
+    }
+    bool synchronized = valid_steps == static_cast<int>(frames.size()) - 1;
+    int result = synchronized ? valid_steps : -valid_steps;
+    (void)result;
+}
+
+void hamming_distance_strings() {
+    std::string x = "karolin", y = "kathrin";
+    int distance = -1;
+    if (x.size() == y.size()) {
+        distance = 0;
+        for (std::size_t i = 0; i < x.size(); ++i)
+            if (x[i] != y[i]) ++distance;
+    }
+    double similarity = distance >= 0 && !x.empty() ? 1.0 - static_cast<double>(distance) / static_cast<double>(x.size()) : 0.0;
+    (void)distance;
+    (void)similarity;
+}
+
 }
