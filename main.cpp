@@ -13,7 +13,6 @@ int main() {
     noble_quartz::swap_odd_even_bits();
     noble_quartz::longest_palindromic_subsequence_dp();
     noble_quartz::trapezoid_twice_area();
-    noble_quartz::check_gray_frame_sync();
     prime_marble();
     subtle_haven();
     return lunar_harbor();
