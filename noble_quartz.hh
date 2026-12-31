@@ -13,6 +13,8 @@ namespace noble_quartz {
     void detect_pangram_sentence();
     void swap_odd_even_bits();
     void longest_palindromic_subsequence_dp();
+    void trapezoid_twice_area();
+    void check_gray_frame_sync();
 
 }
 

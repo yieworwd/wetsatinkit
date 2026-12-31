@@ -107,4 +107,30 @@ void longest_palindromic_subsequence_dp() {
     (void)lps;
 }
 
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
+void check_gray_frame_sync() {
+    std::vector<unsigned int> frames = {0u, 1u, 3u, 2u, 6u, 7u, 4u, 5u};
+    int valid_steps = 0;
+    for (std::size_t i = 1; i < frames.size(); ++i) {
+        unsigned int diff = frames[i - 1] ^ frames[i];
+        if (diff != 0u && (diff & (diff - 1u)) == 0u) {
+            ++valid_steps;
+        }
+    }
+    bool synchronized = valid_steps == static_cast<int>(frames.size()) - 1;
+    int result = synchronized ? valid_steps : -valid_steps;
+    (void)result;
+}
+
 }
