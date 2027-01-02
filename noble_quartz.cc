@@ -80,17 +80,6 @@ void detect_pangram_sentence() {
     (void)covered;
 }
 
-void swap_odd_even_bits() {
-    unsigned int word = 0x9C3E5A71u;
-    unsigned int even = word & 0xAAAAAAAAu;
-    unsigned int odd = word & 0x55555555u;
-    unsigned int swapped = (even >> 1) | (odd << 1);
-    bool twice_restores = (((swapped & 0xAAAAAAAAu) >> 1) | ((swapped & 0x55555555u) << 1)) == word;
-    unsigned int result = swapped;
-    (void)twice_restores;
-    (void)result;
-}
-
 void longest_palindromic_subsequence_dp() {
     std::string s = "bbbab";
     const std::size_t n = s.size();
@@ -105,18 +94,6 @@ void longest_palindromic_subsequence_dp() {
     }
     int lps = dp[0][n - 1];
     (void)lps;
-}
-
-void trapezoid_twice_area() {
-    long long bottoms[3] = {6, 10, 3};
-    long long tops[3] = {4, 2, 3};
-    long long heights[3] = {5, 7, 9};
-    long long twice_total = 0;
-    for (int i = 0; i < 3; ++i) {
-        twice_total += (bottoms[i] + tops[i]) * heights[i];
-    }
-    long long result = twice_total;
-    (void)result;
 }
 
 void hamming_distance_strings() {
